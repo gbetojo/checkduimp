@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Check DUIMP — Sua DUIMP está pronta para o Siscomex?</title>
+<meta name="description" content="Confira consistência, calcule tributos e descubra o que trava o registro da sua DUIMP antes de enviar ao Siscomex." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#EFEBE2; --paper2:#F6F3EC; --ink:#1A1714; --ink60:#5A534A; --ink30:#A39B8E;
+    --line:#D8D1C4; --brand:#0F5257; --brandSoft:#DCE9E7; --ok:#2F7A45; --okSoft:#E0EEE2;
+    --warn:#B97D12; --warnSoft:#F4E9D2; --block:#AE3A33; --blockSoft:#F2DFDC;
+    --display:'Fraunces',Georgia,serif; --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px;}
+  .display{font-family:var(--display);}
+  .mono{font-family:var(--mono);}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(246,243,236,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;padding:13px 0;}
+  .brand{display:flex;align-items:center;gap:11px;}
+  .mark{width:34px;height:34px;border-radius:9px;background:var(--brand);display:grid;place-items:center;}
+  .brand-name{font-family:var(--display);font-size:19px;font-weight:600;line-height:1;}
+  .brand-sub{font-size:10.5px;color:var(--ink60);}
+  .nav-links{display:flex;align-items:center;gap:26px;}
+  .nav-links a{font-size:14px;font-weight:500;color:var(--ink60);}
+  .nav-links a:hover{color:var(--ink);}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:600;font-size:14px;border-radius:10px;padding:10px 18px;cursor:pointer;border:none;transition:.15s;}
+  .btn-primary{background:var(--brand);color:var(--paper);}
+  .btn-primary:hover{background:#0b403f;transform:translateY(-1px);}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper);}
+  @media(max-width:720px){.nav-links a:not(.btn){display:none;}}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 85% 0%, rgba(15,82,87,.10), transparent 70%);pointer-events:none;}
+  .hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:64px 0 56px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--brand);background:var(--brandSoft);border-radius:999px;padding:6px 13px;}
+  h1{font-family:var(--display);font-size:52px;font-weight:600;line-height:1.04;letter-spacing:-.01em;margin:18px 0 16px;}
+  h1 em{font-style:italic;color:var(--brand);}
+  .lead{font-size:18px;color:var(--ink60);max-width:30em;}
+  .hero-cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;}
+  .micro{font-size:12.5px;color:var(--ink30);margin-top:14px;}
+  @media(max-width:860px){.hero-in{grid-template-columns:1fr;}h1{font-size:38px;}}
+
+  /* gauge card */
+  .gauge{background:var(--ink);border-radius:20px;padding:26px;color:var(--paper);position:relative;overflow:hidden;box-shadow:0 30px 60px -30px rgba(26,23,20,.5);}
+  .gauge::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0%, rgba(15,82,87,.55), transparent 60%);}
+  .gauge>*{position:relative;}
+  .g-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#C9C2B5;font-weight:600;}
+  .g-num{font-family:var(--display);font-size:74px;font-weight:600;line-height:1;margin-top:4px;}
+  .g-num span{font-size:26px;color:#C9C2B5;}
+  .g-bar{height:8px;border-radius:99px;background:#ffffff22;margin:14px 0 16px;overflow:hidden;}
+  .g-fill{height:100%;width:0;background:var(--ok);border-radius:99px;animation:fill 1.6s .4s cubic-bezier(.2,.8,.2,1) forwards;}
+  @keyframes fill{to{width:88%;}}
+  .g-pill{display:inline-flex;align-items:center;gap:7px;background:var(--warnSoft);color:var(--warn);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;}
+  .g-row{display:flex;align-items:center;gap:10px;font-size:13px;color:#C9C2B5;padding:9px 0;border-bottom:1px solid #ffffff14;}
+  .dot{width:9px;height:9px;border-radius:99px;flex:none;}
+
+  /* urgency strip */
+  .urgency{background:var(--ink);color:var(--paper);}
+  .urgency-in{display:flex;align-items:center;gap:16px;padding:15px 0;flex-wrap:wrap;justify-content:center;text-align:center;}
+  .urgency b{color:#9FD8B4;}
+  .urgency .tag{font-family:var(--mono);font-size:12px;background:var(--block);color:#fff;padding:3px 9px;border-radius:6px;}
+
+  /* sections */
+  section{padding:62px 0;}
+  .sec-label{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);}
+  h2{font-family:var(--display);font-size:34px;font-weight:600;line-height:1.1;margin:10px 0 8px;max-width:18em;}
+  .sec-lead{font-size:16.5px;color:var(--ink60);max-width:42em;margin-bottom:34px;}
+
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:820px){.grid-4{grid-template-columns:1fr 1fr;}.grid-3{grid-template-columns:1fr;}}
+
+  .cost{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:20px;}
+  .cost .ic{width:34px;height:34px;border-radius:9px;background:var(--blockSoft);display:grid;place-items:center;margin-bottom:12px;font-size:18px;}
+  .cost h3{font-size:16px;font-weight:700;margin-bottom:5px;}
+  .cost p{font-size:13.5px;color:var(--ink60);}
+
+  .step{position:relative;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:22px;}
+  .step .n{font-family:var(--display);font-size:15px;font-weight:700;color:var(--brand);background:var(--brandSoft);width:30px;height:30px;border-radius:8px;display:grid;place-items:center;margin-bottom:14px;}
+  .step h3{font-size:17px;font-weight:700;margin-bottom:6px;}
+  .step p{font-size:14px;color:var(--ink60);}
+
+  .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin-top:8px;}
+  .feat{display:flex;gap:11px;padding:11px 0;border-bottom:1px dashed var(--line);}
+  .feat .ck{color:var(--ok);font-weight:700;flex:none;}
+  .feat b{font-size:14.5px;}
+  .feat span{font-size:13px;color:var(--ink60);}
+  @media(max-width:720px){.feat-grid{grid-template-columns:1fr;}}
+
+  /* pricing */
+  #precos{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .price-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:stretch;}
+  @media(max-width:980px){.price-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.price-grid{grid-template-columns:1fr;}}
+  .plan{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;}
+  .plan.hot{border:2px solid var(--brand);box-shadow:0 20px 40px -24px rgba(15,82,87,.5);position:relative;}
+  .plan.hot .tagpop{position:absolute;top:-11px;left:20px;background:var(--brand);color:var(--paper);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:999px;}
+  .plan .pname{font-size:14px;font-weight:700;}
+  .plan .pwho{font-size:12px;color:var(--ink60);min-height:32px;margin-top:2px;}
+  .plan .pprice{font-family:var(--display);font-size:30px;font-weight:600;margin:10px 0 2px;line-height:1;}
+  .plan .pprice small{font-size:13px;color:var(--ink60);font-family:var(--sans);font-weight:500;}
+  .plan .pnote{font-size:11.5px;color:var(--ink30);min-height:30px;}
+  .plan ul{list-style:none;margin:14px 0 18px;display:flex;flex-direction:column;gap:8px;}
+  .plan li{font-size:12.5px;color:var(--ink60);display:flex;gap:7px;}
+  .plan li::before{content:"✓";color:var(--ok);font-weight:700;}
+  .plan .btn{width:100%;justify-content:center;margin-top:auto;}
+  .btn-soft{background:var(--brandSoft);color:var(--brand);}
+  .btn-soft:hover{background:#cfe2df;}
+
+  /* capture */
+  .capture{background:var(--ink);color:var(--paper);border-radius:22px;padding:46px;text-align:center;position:relative;overflow:hidden;}
+  .capture::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 120% at 50% 0%, rgba(15,82,87,.5), transparent 60%);}
+  .capture>*{position:relative;}
+  .capture h2{color:var(--paper);margin:0 auto 8px;}
+  .capture p{color:#C9C2B5;font-size:16px;margin-bottom:24px;}
+  .cap-form{display:flex;gap:10px;max-width:460px;margin:0 auto;flex-wrap:wrap;justify-content:center;}
+  .cap-form input{flex:1;min-width:220px;font-family:var(--sans);font-size:14px;padding:13px 15px;border-radius:10px;border:1px solid #ffffff2e;background:#ffffff14;color:var(--paper);outline:none;}
+  .cap-form input::placeholder{color:#C9C2B5;}
+  #capMsg{font-size:13px;color:#9FD8B4;margin-top:14px;min-height:18px;font-weight:600;}
+
+  footer{padding:40px 0 50px;}
+  .foot-disc{font-size:12px;color:var(--ink30);max-width:60em;line-height:1.6;border-top:1px solid var(--line);padding-top:22px;}
+  .foot-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px;}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:.7s cubic-bezier(.2,.8,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">
+      <div class="mark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#EFEBE2" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">Check DUIMP</div>
+        <div class="brand-sub">Pré-conferência inteligente</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#problema">Por quê</a>
+      <a href="#como">Como funciona</a>
+      <a href="#precos">Preços</a>
+      <a href="#cadastro" class="btn btn-primary">Entrar na lista</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="reveal in">
+      <span class="eyebrow">● Em pré-lançamento · entre na lista</span>
+      <h1>Sua DUIMP está <em>pronta</em> para o Siscomex?</h1>
+      <p class="lead">O Check DUIMP confere a consistência, calcula os tributos e aponta exatamente o que trava o registro — <strong>antes</strong> de você enviar e correr risco de multa, canal vermelho ou carga retida.</p>
+      <div class="hero-cta">
+        <a href="#cadastro" class="btn btn-primary">Entrar na lista de espera →</a>
+        <a href="#como" class="btn btn-ghost">Ver como funciona</a>
+      </div>
+      <p class="micro">Em breve · garanta condição de fundador · sem compromisso</p>
+    </div>
+
+    <div class="gauge reveal in">
+      <div class="g-label">Prontidão para registro</div>
+      <div class="g-num">88<span>%</span></div>
+      <div class="g-bar"><div class="g-fill"></div></div>
+      <div class="g-pill">● Pronta com ressalvas</div>
+      <div style="margin-top:18px">
+        <div class="g-row"><span class="dot" style="background:var(--block)"></span> Anuência ANATEL sem LPCO vinculado</div>
+        <div class="g-row"><span class="dot" style="background:var(--block)"></span> Atributos do Catálogo pendentes (Item 1)</div>
+        <div class="g-row"><span class="dot" style="background:var(--warn)"></span> Seguro zerado em operação CIF</div>
+        <div class="g-row" style="border:none"><span class="dot" style="background:var(--ok)"></span> CNPJ, NCM e pesos conferem</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- URGENCY -->
+<div class="urgency">
+  <div class="wrap urgency-in">
+    <span class="tag">CRONOGRAMA NPI</span>
+    <span>A DI já foi desligada nos modais <b>marítimo e aéreo</b>. O <b>modal terrestre</b> passa a ser obrigatório na DUIMP em <b>1º de dezembro de 2026</b>. Quem não migrar não importa.</span>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="wrap">
+    <span class="sec-label reveal">O custo de errar</span>
+    <h2 class="reveal">Uma DUIMP com erro sai muito mais cara que a conferência.</h2>
+    <p class="sec-lead reveal">Erro de preenchimento não volta de graça. Antes do registro, ele é só um ajuste. Depois, vira custo — e pode parar sua carga.</p>
+    <div class="grid-4">
+      <div class="cost reveal"><div class="ic">⚖️</div><h3>Multa</h3><p>Informação incorreta ou ausente gera autuação e penalidades no despacho.</p></div>
+      <div class="cost reveal"><div class="ic">🚦</div><h3>Canal vermelho</h3><p>Inconsistências aumentam o risco de seleção para conferência física e documental.</p></div>
+      <div class="cost reveal"><div class="ic">📦</div><h3>Retenção de carga</h3><p>Sem migração ou com pendência, a carga fica parada até a regularização.</p></div>
+      <div class="cost reveal"><div class="ic">⏱️</div><h3>Demurrage & armazenagem</h3><p>Cada dia parado é custo. A conta cresce enquanto a pendência não se resolve.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como" style="background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <span class="sec-label reveal">Como funciona</span>
+    <h2 class="reveal">Do dado ao veredito em segundos.</h2>
+    <p class="sec-lead reveal">Sem instalar, sem planilha complicada. Você informa, o motor confere, você corrige.</p>
+    <div class="grid-3">
+      <div class="step reveal"><div class="n">1</div><h3>Informe a DUIMP</h3><p>Preencha os dados do importador, da carga e dos itens — ou importe da sua fatura/rascunho.</p></div>
+      <div class="step reveal"><div class="n">2</div><h3>O motor confere</h3><p>Valida consistência (CNPJ, NCM, atributos, anuência) e calcula valor aduaneiro e tributos.</p></div>
+      <div class="step reveal"><div class="n">3</div><h3>Receba o veredito</h3><p>Score de prontidão, lista de pendências classificadas por gravidade e como corrigir cada uma.</p></div>
+    </div>
+
+    <div style="margin-top:38px">
+      <span class="sec-label reveal">O que o Check DUIMP verifica</span>
+      <div class="feat-grid reveal">
+        <div class="feat"><span class="ck">✓</span><div><b>Consistência cadastral</b> <span>— CNPJ com dígito verificador, NCM com 8 dígitos, descrição e país de origem.</span></div></div>
+        <div class="feat"><span class="ck">✓</span><div><b>Catálogo de Produtos</b> <span>— alerta de atributos pendentes por NCM.</span></div></div>
+        <div class="feat"><span class="ck">✓</span><div><b>Anuência × LPCO</b> <span>— NCM sujeita a órgão anuente sem LPCO vinculado.</span></div></div>
+        <div class="feat"><span class="ck">✓</span><div><b>Coerência comercial</b> <span>— INCOTERM × frete/seguro, pesos, quantidades e valores.</span></div></div>
+        <div class="feat"><span class="ck">✓</span><div><b>Tributos completos</b> <span>— valor aduaneiro, II, IPI, PIS/COFINS e ICMS por dentro.</span></div></div>
+        <div class="feat"><span class="ck">✓</span><div><b>Memória de cálculo</b> <span>— a conta aberta item a item, exportável em PDF.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECOS -->
+<section id="precos">
+  <div class="wrap">
+    <span class="sec-label reveal">Planos</span>
+    <h2 class="reveal">Pague por uso ou assine. Você escolhe.</h2>
+    <p class="sec-lead reveal">Do importador esporádico ao despachante de alto volume. <strong>Em pré-lançamento:</strong> entre na lista e garanta condição de fundador quando a cobrança abrir.</p>
+
+    <div class="price-grid">
+      <div class="plan reveal">
+        <div class="pname">Gratuito</div>
+        <div class="pwho">Para conhecer e validar o básico</div>
+        <div class="pprice">R$ 0</div>
+        <div class="pnote">3 conferências por mês</div>
+        <ul><li>Validação de consistência</li><li>Alerta de anuência/LPCO</li><li>Sem cartão</li></ul>
+        <a href="#cadastro" class="btn btn-soft">Entrar na lista</a>
+      </div>
+
+      <div class="plan reveal">
+        <div class="pname">Avulso</div>
+        <div class="pwho">Importador esporádico</div>
+        <div class="pprice">R$ 24,90<small> /conf.</small></div>
+        <div class="pnote">Pacotes a partir de R$ 13,80/conf.</div>
+        <ul><li>Pacote completo</li><li>Tributos + memória</li><li>Export PDF</li><li>Créditos válidos 12 meses</li></ul>
+        <a href="#cadastro" class="btn btn-soft">Tenho interesse</a>
+      </div>
+
+      <div class="plan hot reveal">
+        <span class="tagpop">Mais popular</span>
+        <div class="pname">Profissional</div>
+        <div class="pwho">Importador recorrente</div>
+        <div class="pprice">R$ 199<small> /mês</small></div>
+        <div class="pnote">2 meses grátis no plano anual</div>
+        <ul><li>Conferências ilimitadas</li><li>Tributos completos</li><li>Memória + PDF</li><li>Histórico</li><li>Até 2 usuários</li></ul>
+        <a href="#cadastro" class="btn btn-primary">Entrar na lista</a>
+      </div>
+
+      <div class="plan reveal">
+        <div class="pname">Escritório</div>
+        <div class="pwho">Despachante / comissária</div>
+        <div class="pprice">R$ 599<small> /mês</small></div>
+        <div class="pnote">Alto volume e múltiplos clientes</div>
+        <ul><li>Até 8 usuários</li><li>Vários CNPJ de clientes</li><li>Relatórios</li><li>Logo no PDF</li></ul>
+        <a href="#cadastro" class="btn btn-soft">Falar com vendas</a>
+      </div>
+
+      <div class="plan reveal">
+        <div class="pname">Enterprise</div>
+        <div class="pwho">Integração e escala</div>
+        <div class="pprice">Sob consulta</div>
+        <div class="pnote">Personalizado por operação</div>
+        <ul><li>API / Chave de Acesso</li><li>SSO</li><li>Suporte dedicado</li></ul>
+        <a href="#cadastro" class="btn btn-soft">Conversar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPTURE -->
+<section id="cadastro">
+  <div class="wrap">
+    <div class="capture reveal">
+      <h2>Confira sua próxima DUIMP antes de registrar.</h2>
+      <p>Entre na lista e seja avisado quando abrir o acesso. Sem compromisso.</p>
+      <div class="cap-form">
+        <input id="email" type="email" placeholder="seu@email.com.br" />
+        <button id="capBtn" class="btn btn-primary" onclick="capturar()">Entrar na lista de espera</button>
+      </div>
+      <div id="capMsg"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="brand">
+        <div class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#EFEBE2" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div><div class="brand-name">Check DUIMP</div><div class="brand-sub">Pré-conferência inteligente de DUIMP</div></div>
+      </div>
+      <a href="mailto:contato@checkduimp.com.br" style="font-size:13px;color:var(--ink60)">contato@checkduimp.com.br</a>
+    </div>
+    <p class="foot-disc">
+      O Check DUIMP é uma ferramenta independente de apoio à conferência de declarações de importação. Não é vinculado, patrocinado ou endossado pela Receita Federal do Brasil, pelo Portal Único de Comércio Exterior (Siscomex) ou por qualquer órgão público. Os cálculos de tributos são estimativas e não substituem a apuração oficial, o parecer de despachante aduaneiro habilitado nem o registro no sistema oficial. Alíquotas, despesas e preferências tarifárias dependem da NCM, dos acordos e da legislação vigente. © 2026 Check DUIMP.
+    </p>
+  </div>
+</footer>
+
+<script>
+  /* =========================================================
+     CAPTURA DE LEADS — conectar ao Formspree (grátis)
+     1) Crie uma conta em https://formspree.io
+     2) Crie um novo form e copie o ID. Ex.: na URL
+        "https://formspree.io/f/abcdwxyz", o ID é  abcdwxyz
+     3) Cole o ID abaixo no lugar de SEU_ID_AQUI e salve.
+     Enquanto não configurar, o botão só confirma na tela.
+     ========================================================= */
+  const FORMSPREE_ID = "xrevblae";
+
+  const io = new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.12});
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+
+  async function capturar(){
+    const i=document.getElementById('email'), m=document.getElementById('capMsg'), b=document.getElementById('capBtn');
+    const email=i.value.trim();
+    const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if(!ok){ m.style.color='#E8A39A'; m.textContent='Confira o e-mail digitado.'; return; }
+
+    if(FORMSPREE_ID==='SEU_ID_AQUI'){
+      m.style.color='#9FD8B4';
+      m.textContent='Recebido! (configure o Formspree para receber de verdade) ✓';
+      i.value=''; return;
+    }
+
+    b.disabled=true; const txt=b.textContent; b.textContent='Enviando…';
+    try{
+      const r=await fetch('https://formspree.io/f/'+FORMSPREE_ID,{
+        method:'POST',
+        headers:{'Accept':'application/json','Content-Type':'application/json'},
+        body:JSON.stringify({ email:email, origem:'Lista de espera — Check DUIMP' })
+      });
+      if(r.ok){ m.style.color='#9FD8B4'; m.textContent='Recebido! Você será avisado quando o acesso abrir. ✓'; i.value=''; }
+      else { m.style.color='#E8A39A'; m.textContent='Não consegui enviar agora. Tente novamente.'; }
+    }catch(e){
+      m.style.color='#E8A39A'; m.textContent='Sem conexão no momento. Tente novamente em instantes.';
+    }finally{
+      b.disabled=false; b.textContent=txt;
+    }
+  }
+
+  // permite enviar com Enter no campo de e-mail
+  document.getElementById('email').addEventListener('keydown',(e)=>{ if(e.key==='Enter') capturar(); });
+</script>
+</body>
+</html>
